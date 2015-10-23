@@ -36,7 +36,8 @@ Url: /api/dog/add
   "birth_date": "20150101",
   "nick": "Хоши",
   "id": 3,
-  "weight": "8"
+  "weight": "8",
+  "avatar": null
 }
 ```
 ### Изменение
