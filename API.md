@@ -26,6 +26,7 @@ Url: /api/dog/add
 * birthDate - дата рождения, необязательный
 * weight - вес, необязательный
 * avatar - url аватарки
+* collar_id - id ошейника
 
 Пример запроса:  
 `127.0.0.1:8000/api/dog/add?birth_date=20150101&weight=8&nick=Хоши`
@@ -37,7 +38,8 @@ Url: /api/dog/add
   "nick": "Хоши",
   "id": 3,
   "weight": "8",
-  "avatar": null
+  "avatar": null,
+  "collar_id_hash": null
 }
 ```
 ### Изменение
@@ -48,11 +50,12 @@ Url: /api/dog/edit
 * birthDate - дата рождения
 * weight - вес
 * avatar - url аватарки
+* collar_id - id ошейника
 
 Все параметры, кроме id не обязательны. Изменяются только те поля собаки, которые переданы в параметрах. Для зануления поля значение параметра нужно указать пустым
 
 Пример запроса:  
-`127.0.0.1:8000/api/dog/edit?id=1&birth_date=20120101&weight=&avatar=/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg`
+`127.0.0.1:8000/api/dog/edit?id=1&birth_date=20120101&weight=&avatar=/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg&collar_id=1`
 
 Пример ответа:
 ```
@@ -61,7 +64,8 @@ Url: /api/dog/edit
   "nick": "Хоши",
   "id": 1,
   "weight": null,
-  "avatar": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg"
+  "avatar": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg",
+  "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b"
 }
 ```
 ### Получение
@@ -79,6 +83,7 @@ Url: /api/dog/get
   "nick": "Хоши",
   "id": 1,
   "weight": null,
-  "avatar": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg"
+  "avatar": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg",
+  "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b"
 }
 ```
