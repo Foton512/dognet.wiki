@@ -1,3 +1,22 @@
+## Авторизация приложения
+Url: /auth/<соцсеть>  
+Соцсеть может быть двух видов: `vk-oauth2` и `facebook-oauth2` (пока не работает)  
+Параметры:
+* access_token - токен соцсети
+
+Пример запроса:  
+`127.0.0.1:8000/auth/vk-oauth2/?access_token=ffa21dac3e444ac0fcacb8507c041a4617a7449d28e48294c752801af1602b9c6b5920958ef26e3164a78`
+
+Пример ответа:
+```
+{
+  "username": "dmitry_cherkasov",
+  "access_token": "a4703bdaea7d47478c629bf7996bd012",
+  "first_name": "Дмитрий",
+  "last_name": "Черкасов"
+}
+```
+
 ## Собаки
 ### Добавление
 Url: /api/dog/add  
