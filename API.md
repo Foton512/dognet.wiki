@@ -91,6 +91,7 @@ Url: /api/dog/get
 ## Ошейник
 ### Отправить текущие координаты
 Url: /api/collar/add_point
+
 Параметры:
 * collar_id_hash - хэш идентификатора ошейника
 * timestamp - время на ошейнике
