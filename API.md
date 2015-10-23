@@ -87,3 +87,20 @@ Url: /api/dog/get
   "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b"
 }
 ```
+
+## Ошейник
+### Отправить текущие координаты
+Url: /api/collar/add_point
+Параметры:
+* collar_id_hash - хэш идентификатора ошейника
+* timestamp - время на ошейнике
+* lat - широта (latitude)
+* lon - долгота (longitude)
+
+Пример запроса:  
+`127.0.0.1:8000/api/collar/add_point?collar_id_hash=c4ca4238a0b923820dcc509a6f75849b&timestamp=1481328000&lat=57.629237&lon=39.867685`
+
+Пример ответа (пока не придумал ничего адекватного):
+```
+{}
+```
