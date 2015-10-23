@@ -25,6 +25,7 @@ Url: /api/dog/add
 * nick - кличка собаки
 * birthDate - дата рождения, необязательный
 * weight - вес, необязательный
+* avatar - url аватарки
 
 Пример запроса:  
 `127.0.0.1:8000/api/dog/add?birth_date=20150101&weight=8&nick=Хоши`
@@ -45,11 +46,12 @@ Url: /api/dog/edit
 * nick - кличка собаки
 * birthDate - дата рождения
 * weight - вес
+* avatar - url аватарки
 
 Все параметры, кроме id не обязательны. Изменяются только те поля собаки, которые переданы в параметрах. Для зануления поля значение параметра нужно указать пустым
 
 Пример запроса:  
-`127.0.0.1:8000/api/dog/edit?id=1&birth_date=20120101&weight=`
+`127.0.0.1:8000/api/dog/edit?id=1&birth_date=20120101&weight=&avatar=/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg`
 
 Пример ответа:
 ```
@@ -57,7 +59,8 @@ Url: /api/dog/edit
   "birth_date": "20120101",
   "nick": "Хоши",
   "id": 1,
-  "weight": null
+  "weight": null,
+  "avatar": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg"
 }
 ```
 ### Получение
@@ -74,6 +77,7 @@ Url: /api/dog/get
   "birth_date": "20120101",
   "nick": "Хоши",
   "id": 1,
-  "weight": null
+  "weight": null,
+  "avatar": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg"
 }
 ```
