@@ -87,6 +87,25 @@ Url: /api/dog/get
   "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b"
 }
 ```
+### Получение всех своих собак
+Url: /api/dog/get_list  
+
+Пример запроса:  
+`127.0.0.1:8000/api/dog/get_list`
+
+Пример ответа:
+```
+[
+  {
+    "weight": 8,
+    "nick": "Хоши",
+    "avatar": null,
+    "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b",
+    "birth_date": "20150320",
+    "id": 1
+  }
+]
+```
 
 ## Ошейник
 ### Отправить текущие координаты
