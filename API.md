@@ -106,6 +106,24 @@ Url: /api/dog/get_list
   }
 ]
 ```
+### Задание отношения между собаками
+Url: /api/dog/set_relation  
+Параметры:
+* dog_id - id своей собаки
+* related_dog_id - id чужой собаки
+* status - тип отношения. 0 - нейтральное, 1 - друг, -1 - враг
+
+Пример запроса:  
+`127.0.0.1:8000/api/dog/set_relation?dog_id=1&related_dog_id=2&status=1`
+
+Пример ответа:
+```
+{
+  "dog_id": 1,
+  "status": 1,
+  "related_dog_id": 2
+}
+```
 
 ## Ошейник
 ### Отправить текущие координаты
