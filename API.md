@@ -39,7 +39,11 @@ Url: /api/dog/add
   "id": 3,
   "weight": "8",
   "avatar": null,
-  "collar_id_hash": null
+  "collar_id_hash": null,
+  "user_url": "vk.com/id4478141",
+  "user_first_name": "Дмитрий",
+  "user_second_name": "Черкасов",
+  "on_walk": false
 }
 ```
 ### Изменение
@@ -65,7 +69,11 @@ Url: /api/dog/edit
   "id": 1,
   "weight": null,
   "avatar": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg",
-  "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b"
+  "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b",
+  "user_url": "vk.com/id4478141",
+  "user_first_name": "Дмитрий",
+  "user_second_name": "Черкасов",
+  "on_walk": false
 }
 ```
 ### Получение
@@ -84,7 +92,11 @@ Url: /api/dog/get
   "id": 1,
   "weight": null,
   "avatar": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg",
-  "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b"
+  "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b",
+  "user_url": "vk.com/id4478141",
+  "user_first_name": "Дмитрий",
+  "user_second_name": "Черкасов",
+  "on_walk": false
 }
 ```
 ### Получение всех своих собак
@@ -102,7 +114,11 @@ Url: /api/dog/get_list
     "avatar": null,
     "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b",
     "birth_date": "20150320",
-    "id": 1
+    "id": 1,
+    "user_url": "vk.com/id4478141",
+    "user_first_name": "Дмитрий",
+    "user_second_name": "Черкасов",
+    "on_walk": false
   }
 ]
 ```
