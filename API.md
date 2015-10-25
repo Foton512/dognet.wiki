@@ -1,5 +1,5 @@
 ## Авторизация приложения
-Url: /auth/<соцсеть>  
+Url: /auth/<соцсеть>/  
 Соцсеть может быть двух видов: `vk-oauth2` и `facebook-oauth2` (пока не работает)  
 Параметры:
 * access_token - токен соцсети
@@ -20,7 +20,7 @@ Url: /auth/<соцсеть>
 
 ## Собаки
 ### Добавление
-Url: /api/dog/add  
+Url: /api/dog/add/  
 Параметры:
 * nick - кличка собаки
 * birthDate - дата рождения, необязательный
@@ -29,7 +29,7 @@ Url: /api/dog/add
 * collar_id - id ошейника
 
 Пример запроса:  
-`127.0.0.1:8000/api/dog/add?birth_date=20150101&weight=8&nick=Хоши`
+`127.0.0.1:8000/api/dog/add/?birth_date=20150101&weight=8&nick=Хоши`
 
 Пример ответа:
 ```
@@ -47,7 +47,7 @@ Url: /api/dog/add
 }
 ```
 ### Изменение
-Url: /api/dog/edit  
+Url: /api/dog/edit/  
 Параметры:
 * id - id собаки
 * nick - кличка собаки
@@ -59,7 +59,7 @@ Url: /api/dog/edit
 Все параметры, кроме id не обязательны. Изменяются только те поля собаки, которые переданы в параметрах. Для зануления поля значение параметра нужно указать пустым
 
 Пример запроса:  
-`127.0.0.1:8000/api/dog/edit?id=1&birth_date=20120101&weight=&avatar=/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg&collar_id=1`
+`127.0.0.1:8000/api/dog/edit/?id=1&birth_date=20120101&weight=&avatar=/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg&collar_id=1`
 
 Пример ответа:
 ```
@@ -77,12 +77,12 @@ Url: /api/dog/edit
 }
 ```
 ### Получение
-Url: /api/dog/get  
+Url: /api/dog/get/  
 Параметры:
 * id - id собаки
 
 Пример запроса:  
-`127.0.0.1:8000/api/dog/get?id=1`
+`127.0.0.1:8000/api/dog/get/?id=1`
 
 Пример ответа:
 ```
@@ -100,10 +100,10 @@ Url: /api/dog/get
 }
 ```
 ### Получение всех своих собак
-Url: /api/dog/get_list  
+Url: /api/dog/get_list/  
 
 Пример запроса:  
-`127.0.0.1:8000/api/dog/get_list`
+`127.0.0.1:8000/api/dog/get_list/`
 
 Пример ответа:
 ```
@@ -123,14 +123,14 @@ Url: /api/dog/get_list
 ]
 ```
 ### Задание отношения между собаками
-Url: /api/dog/set_relation  
+Url: /api/dog/set_relation/  
 Параметры:
 * id - id своей собаки
 * related_id - id чужой собаки
 * status - тип отношения. 0 - нейтральное, 1 - друг, -1 - враг
 
 Пример запроса:  
-`127.0.0.1:8000/api/dog/set_relation?dog_id=1&related_dog_id=2&status=1`
+`127.0.0.1:8000/api/dog/set_relation/?dog_id=1&related_dog_id=2&status=1`
 
 Пример ответа:
 ```
@@ -141,12 +141,12 @@ Url: /api/dog/set_relation
 }
 ```
 ### Подписаться на собаку
-Url: /api/dog/subscribe  
+Url: /api/dog/subscribe/  
 Параметры:
 * id - id собаки
 
 Пример запроса:  
-`127.0.0.1:8000/api/dog/subscribe?id=1`
+`127.0.0.1:8000/api/dog/subscribe/?id=1`
 
 Пример ответа:
 ```
@@ -156,12 +156,12 @@ Url: /api/dog/subscribe
 }
 ```
 ### Отписаться от собаки
-Url: /api/dog/subscribe  
+Url: /api/dog/subscribe/  
 Параметры:
 * id - id собаки
 
 Пример запроса:  
-`127.0.0.1:8000/api/dog/unsubscribe?id=1`
+`127.0.0.1:8000/api/dog/unsubscribe/?id=1`
 
 Пример ответа:
 ```
@@ -173,7 +173,7 @@ Url: /api/dog/subscribe
 
 ## Ошейник
 ### Отправить текущие координаты
-Url: /api/collar/add_point
+Url: /api/collar/add_point/
 
 Параметры:
 * collar_id_hash - хэш идентификатора ошейника
@@ -182,7 +182,7 @@ Url: /api/collar/add_point
 * lon - долгота (longitude)
 
 Пример запроса:  
-`127.0.0.1:8000/api/collar/add_point?collar_id_hash=c4ca4238a0b923820dcc509a6f75849b&timestamp=1481328000&lat=57.629237&lon=39.867685`
+`127.0.0.1:8000/api/collar/add_point/?collar_id_hash=c4ca4238a0b923820dcc509a6f75849b&timestamp=1481328000&lat=57.629237&lon=39.867685`
 
 Пример ответа:
 ```
@@ -197,14 +197,14 @@ Url: /api/collar/add_point
 
 ## Настройки пользователя
 ### Добавить дом
-Url: /api/user/add_home
+Url: /api/user/add_home/
 
 Параметры:
 * lat - широта (latitude)
 * lon - долгота (longitude)
 
 Пример запроса:  
-`127.0.0.1:8000/api/user/add_home?lat=57.629237&lon=39.867685`
+`127.0.0.1:8000/api/user/add_home/?lat=57.629237&lon=39.867685`
 
 Пример ответа:
 ```
