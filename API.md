@@ -130,7 +130,7 @@ Url: /api/dog/set_relation/
 * status - тип отношения. 0 - нейтральное, 1 - друг, -1 - враг
 
 Пример запроса:  
-`127.0.0.1:8000/api/dog/set_relation/?dog_id=1&related_dog_id=2&status=1`
+`127.0.0.1:8000/api/dog/set_relation/?id=1&related_id=2&status=1`
 
 Пример ответа:
 ```
@@ -211,6 +211,99 @@ Url: /api/user/add_home/
 {
   "lat": "57.629237",
   "lon": "39.867685",
+  "user_id": 1
+}
+```
+
+## Комментарии
+### Добавить текстовый комментарий
+Url: /api/comment/add_text/
+
+Параметры:
+* id - id собаки
+* text - текст комментария
+
+Пример запроса:  
+`127.0.0.1:8000/api/comment/add_text/?id=1&text=собака улыбака`
+
+Пример ответа:
+```
+{
+  "dog_id": 1,
+  "text": "собака улыбака",
+  "type": "text",
+  "id": 2
+}
+```
+### Добавить комментарий с фото
+Url: /api/comment/add_photo/
+
+Параметры:
+* id - id собаки
+* text - текст комментария
+* photo - url фотографии
+
+Пример запроса:  
+`127.0.0.1:8000/api/comment/add_photo/?id=1&text=собака на прогулке&photo=/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg`
+
+Пример ответа:
+```
+{
+  "dog_id": 1,
+  "text": "собака на прогулке",
+  "type": "photo",
+  "id": 6,
+  "photo": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg"
+}
+```
+### Удалить комментарий
+Url: /api/comment/del/
+
+Параметры:
+* comment_id - id комментария
+
+Пример запроса:  
+`127.0.0.1:8000/api/comment/del/?comment_id=7`
+
+Пример ответа:
+```
+{
+  "dog_id": 1,
+  "text": "собака на прогулке",
+  "type": "photo",
+  "id": 7,
+  "photo": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg"
+}
+```
+### Поставить лайк
+Url: /api/comment/like/
+
+Параметры:
+* comment_id - id комментария
+
+Пример запроса:  
+`127.0.0.1:8000/api/comment/like/?comment_id=6`
+
+Пример ответа:
+```
+{
+  "comment_id": "6",
+  "user_id": 1
+}
+```
+### Снять лайк
+Url: /api/comment/unlike/
+
+Параметры:
+* comment_id - id комментария
+
+Пример запроса:  
+`127.0.0.1:8000/api/comment/unlike/?comment_id=5`
+
+Пример ответа:
+```
+{
+  "comment_id": 5,
   "user_id": 1
 }
 ```
