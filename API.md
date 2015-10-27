@@ -321,8 +321,8 @@ Url: /api/dog/get_events
 Пример запроса:  
 `127.0.0.1:8000/api/dog/get_events?id=1&fields=lat,lon,walk&event_counter=1`
 
-Примеры ответа:
-1. Собака не на прогулке
+Примеры ответа:  
+Собака не на прогулке:
 ```
 {
   "dog_id": 1,
@@ -332,7 +332,7 @@ Url: /api/dog/get_events
   "lon": null
 }
 ```
-2. Собака на прогулке
+Собака на прогулке:
 ```
 {
   "dog_id": 1,
