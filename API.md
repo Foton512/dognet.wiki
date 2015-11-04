@@ -25,8 +25,8 @@ Url: /api/dog/add/
 * nick - кличка собаки
 * birthDate - дата рождения, необязательный
 * weight - вес, необязательный
-* avatar - url аватарки
-* collar_id - id ошейника
+* collar_id - id ошейника  
+Аватарка загружается, если использовать POST и в нем в форме передать файл в поле avatarFile. Аналогично для edit
 
 Пример запроса:  
 `127.0.0.1:8000/api/dog/add/?birth_date=20150101&weight=8&nick=Хоши`
@@ -38,7 +38,6 @@ Url: /api/dog/add/
   "nick": "Хоши",
   "id": 3,
   "weight": "8",
-  "avatar": null,
   "collar_id_hash": null,
   "user_url": "vk.com/id4478141",
   "user_first_name": "Дмитрий",
@@ -53,13 +52,12 @@ Url: /api/dog/edit/
 * nick - кличка собаки
 * birthDate - дата рождения
 * weight - вес
-* avatar - url аватарки
 * collar_id - id ошейника
 
 Все параметры, кроме id не обязательны. Изменяются только те поля собаки, которые переданы в параметрах. Для зануления поля значение параметра нужно указать пустым
 
 Пример запроса:  
-`127.0.0.1:8000/api/dog/edit/?id=1&birth_date=20120101&weight=&avatar=/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg&collar_id=1`
+`127.0.0.1:8000/api/dog/edit/?id=1&birth_date=20120101&weight=&collar_id=1`
 
 Пример ответа:
 ```
@@ -68,7 +66,6 @@ Url: /api/dog/edit/
   "nick": "Хоши",
   "id": 1,
   "weight": null,
-  "avatar": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg",
   "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b",
   "user_url": "vk.com/id4478141",
   "user_first_name": "Дмитрий",
@@ -91,7 +88,6 @@ Url: /api/dog/get/
   "nick": "Хоши",
   "id": 1,
   "weight": null,
-  "avatar": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg",
   "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b",
   "user_url": "vk.com/id4478141",
   "user_first_name": "Дмитрий",
@@ -111,7 +107,6 @@ Url: /api/dog/get_list/
   {
     "weight": 8,
     "nick": "Хоши",
-    "avatar": null,
     "collar_id_hash": "c4ca4238a0b923820dcc509a6f75849b",
     "birth_date": "20150320",
     "id": 1,
@@ -224,6 +219,7 @@ Url: /api/comment/add_text/
 Параметры:
 * id - id собаки
 * text - текст комментария
+* parent_comment_id - id родительского комментария. Необязательный. Если есть, сообщение будет комментарием к новости
 
 Пример запроса:  
 `127.0.0.1:8000/api/comment/add_text/?id=1&text=собака улыбака`
@@ -234,7 +230,8 @@ Url: /api/comment/add_text/
   "dog_id": 1,
   "text": "собака улыбака",
   "type": "text",
-  "id": 2
+  "id": 2,
+  "parent_comment_id": null
 }
 ```
 ### Добавить комментарий с фото
@@ -244,6 +241,7 @@ Url: /api/comment/add_photo/
 * id - id собаки
 * text - текст комментария
 * photo - url фотографии
+* parent_comment_id - id родительского комментария. Необязательный. Если есть, сообщение будет комментарием к новости
 
 Пример запроса:  
 `127.0.0.1:8000/api/comment/add_photo/?id=1&text=собака на прогулке&photo=/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg`
@@ -255,7 +253,8 @@ Url: /api/comment/add_photo/
   "text": "собака на прогулке",
   "type": "photo",
   "id": 6,
-  "photo": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg"
+  "photo": "/media/photos/7e4a7aa4-8896-4c85-b0b4-0c12e574bb01.jpg",
+  "parent_comment_id": null
 }
 ```
 ### Удалить комментарий
